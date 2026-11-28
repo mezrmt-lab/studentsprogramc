@@ -43,3 +43,18 @@ int listlength(Student *head)
     return len;
 }
 
+bool foundstudent(Student *head, char _name[])
+{
+    bool found = false;
+    Student *current = head;
+    while (current != NULL && found == false)
+    {
+        if (strcmp(_name, current->name) == 0)
+        {
+            found = true;
+        }
+        current = current->Next;
+    }
+    return found;
+}
+
