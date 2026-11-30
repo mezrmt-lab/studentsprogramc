@@ -58,3 +58,18 @@ bool foundstudent(Student *head, char _name[])
     return found;
 }
 
+Student *addstudentBegin(Student *head, char _name[], int _age, float _avg)
+{
+    Student *new = (Student *)malloc(sizeof(Student));
+    strcpy(new->name, _name);
+    new->age = _age;
+    new->average = _avg;
+    new->Next = NULL;
+    if (head != NULL)
+    {
+        new->Next = head;
+    }
+    head = new;
+    return head;
+}
+
