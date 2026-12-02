@@ -73,3 +73,24 @@ Student *addstudentBegin(Student *head, char _name[], int _age, float _avg)
     return head;
 }
 
+Student *addstudentEnd(Student *head, char _name[], int _age, float _avg)
+{
+    Student *new, *current;
+    new = (Student *)malloc(sizeof(Student));
+    strcpy(new->name, _name);
+    new->age = _age;
+    new->average = _avg;
+    new->Next = NULL;
+    if (head == NULL)
+    {
+        return new;
+    }
+    current = head;
+    while (current->Next != NULL)
+    {
+        current = current->Next;
+    }
+    current->Next = new;
+    return head;
+}
+
