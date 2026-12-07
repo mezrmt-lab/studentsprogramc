@@ -130,3 +130,16 @@ Student *addstudentMiddle(Student *head, int pos, char _name[], int _age, float 
     return head;
 }
 
+Student *deleteBeginning(Student *head)
+{
+    if (head == NULL)
+    {
+        printf("The list is empty!\n");
+        return NULL;
+    }
+    Student *temp = head;
+    head = head->Next;
+    free(temp);
+    return head;
+}
+
