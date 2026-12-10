@@ -143,3 +143,26 @@ Student *deleteBeginning(Student *head)
     return head;
 }
 
+Student *deleteEnd(Student *head)
+{
+    if (head == NULL)
+    {
+        printf("The list is empty!\n");
+        return NULL;
+    }
+    Student *current = head;
+    if (current->Next == NULL)
+    {
+        free(current);
+        return NULL;
+    }
+    while (current->Next->Next != NULL)
+    {
+        current = current->Next;
+    }
+    /* current->Next is the last node */
+    free(current->Next);
+    current->Next = NULL;
+    return head;
+}
+
