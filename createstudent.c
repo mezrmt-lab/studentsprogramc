@@ -166,3 +166,34 @@ Student *deleteEnd(Student *head)
     return head;
 }
 
+Student *deleteMiddle(Student *head, int pos)
+{
+    if (head == NULL)
+    {
+        printf("The list is empty!\n");
+        return NULL;
+    }
+    int n = listlength(head);
+    if (pos < 1 || pos > n)
+    {
+        printf("Invalid position\n");
+        return head;
+    }
+    Student *temp = head;
+    if (pos == 1)
+    {
+        head = head->Next;
+        free(temp);
+        return head;
+    }
+    Student *current = head;
+    for (int i = 1; i < pos - 1; i++)
+    {
+        current = current->Next;
+    }
+    temp = current->Next;
+    current->Next = temp->Next;
+    free(temp);
+    return head;
+}
+
