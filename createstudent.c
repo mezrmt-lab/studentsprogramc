@@ -197,3 +197,67 @@ Student *deleteMiddle(Student *head, int pos)
     return head;
 }
 
+int main()
+{
+    int length;
+    char nameStud[50];
+    bool foundStud;
+    Student *head = NULL;
+
+    head = addstudentBegin(head, "Lydia", 22, 18.45);
+    head = addstudentBegin(head, "Hmida", 56, 11.22);
+    head = addstudentBegin(head, "Ali", 18, 16.92);
+    head = addstudentBegin(head, "Mehdi", 18, 19.99);
+    head = addstudentBegin(head, "Imad", 18, 18.99);
+
+    showlist(head);
+
+    head = addstudentEnd(head, "Djamel", 44, 10.99);
+    printf("\n");
+    printf("List after adding at the end:\n");
+    printf("\n");
+    showlist(head);
+
+    head = addstudentMiddle(head, 5, "SidAli", 34, 11.50);
+    printf("\n");
+    printf("List after adding at the middle:\n");
+    printf("\n");
+    showlist(head);
+    printf("\n");
+    length = listlength(head);
+    printf("Number of students: %d\n", length);
+
+    printf("Enter a student's name: ");
+    fgets(nameStud, sizeof(nameStud), stdin);
+    nameStud[strlen(nameStud) - 1] = '\0';
+    foundStud = foundstudent(head, nameStud);
+    if (foundStud == true)
+    {
+        printf("Student found\n");
+    }
+    else
+    {
+        printf("Student NOT found\n");
+    }
+
+    head = deleteBeginning(head);
+    printf("\n");
+    printf("List after deleting the first student:\n");
+    printf("\n");
+    showlist(head);
+    printf("\n");
+
+    head = deleteEnd(head);
+    printf("List after deleting the last student:\n");
+    printf("\n");
+    showlist(head);
+    printf("\n");
+
+    head = deleteMiddle(head, 4);
+    printf("List after deleting the student at position 4:\n");
+    printf("\n");
+    showlist(head);
+    printf("\n");
+    return 0;
+}
+
